@@ -1,5 +1,13 @@
 # SwiftTimeline
-AVFoundation timeline renderer and CLI: mix, master, chapters, subtitles and video from a JSON timeline
+
+An AVFoundation timeline renderer and CLI. It mixes, masters and measures audio from a JSON timeline, and writes chapters and subtitles. The timeline format is ClawdCast's `project.json`, read as is.
+
+- **`timeline mix`** renders a project offline to WAV, AIFF, ALAC, FLAC, AAC or MP3. The render is deterministic: the same inputs give byte-identical WAV/AIFF output.
+- **`timeline measure`** reports integrated loudness, loudness range, true peak (4× oversampled) and duration, following EBU R128 / ITU-R BS.1770-4.
+- **`timeline master`** applies one gain to a loudness target, then a true-peak limiter, in two passes. There is no dynamic normalisation.
+- **`timeline chapters`** and **`timeline subtitles`** export chapters (Podcasting 2.0 JSON, text, FFmetadata) and subtitles (SRT, WebVTT) from the same project.
+
+It replaces an ffmpeg-based mastering chain on macOS, and its loudness figures match ffmpeg's `ebur128` filter. The library is a general AV timeline: clips are typed (audio, video, image, title) and times are `CMTime`. Video rendering is planned (see the issues).
 
 ## Pages
 
